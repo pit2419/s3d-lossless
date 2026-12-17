@@ -13,8 +13,8 @@ gives little or no gain.
 
 Project page: <https://pit2419.github.io/s3d-lossless/>  
 Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)  
-Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.1>  
-Release notes: [`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)
+Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.2>  
+Release notes: [`RELEASE_NOTES_v1.0.0-beta.2.md`](RELEASE_NOTES_v1.0.0-beta.2.md)
 
 **Which profile?** Use `fast` for speed, `archive` for the recommended
 archive setting, `balanced` for a small extra ratio, and `archive_max` only
@@ -113,7 +113,8 @@ supports both the single-volume S3D V1 container and the `S3S1` chunked stream.
 
 - [`hdf5_s3d.py`](hdf5_s3d.py): application-level HDF5 chunk backend.
 - [`hdf5_s3d_filter.c`](hdf5_s3d_filter.c): native HDF5 filter plugin source
-  (filter ID `32001`, fast/balanced Blosc2 path); build instructions in
+  (filter ID `32001`, fast/balanced Blosc2 path); a prebuilt Windows DLL is
+  in `tools/hdf5_plugin/`; build instructions are in
   [`HDF5_FILTER.md`](HDF5_FILTER.md).
 - [`s3d_zarr_codec.py`](s3d_zarr_codec.py): numcodecs/Zarr v2 codec.
 - [`structured_stream.py`](structured_stream.py): z-chunked streaming

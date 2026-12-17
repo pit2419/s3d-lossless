@@ -13,7 +13,7 @@ organized range image 或三维传感器张量），但本仓库没有做过汽�
 
 项目主页：<https://pit2419.github.io/s3d-lossless/>  
 基准展示：[`BENCHMARKS.md`](BENCHMARKS.md)  
-发布说明：[`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)
+发布说明：[`RELEASE_NOTES_v1.0.0-beta.2.md`](RELEASE_NOTES_v1.0.0-beta.2.md)
 
 **选哪个档？** 要快用 `fast`，常规归档用 `archive`，想再多省一点用
 `balanced`，只有特别在意体积、不在意耗时的时候才用 `archive_max`。
@@ -28,7 +28,8 @@ organized range image 或三维传感器张量），但本仓库没有做过汽�
   - `archive`：7-Zip 多线程 LZMA2，默认 preset 5；
   - `archive_max`：旧的穷举候选路径；
 - 逐位保留 float32 的 NaN payload、正负零和特殊位模式；
-- 独立解码器、分块流式/断点续传、HDF5/Zarr 适配和原生 HDF5 filter 源码。
+- 独立解码器、分块流式/断点续传、HDF5/Zarr 适配、原生 HDF5 filter 源码
+  和预编译 Windows DLL。
 
 ## 从 git 开始
 

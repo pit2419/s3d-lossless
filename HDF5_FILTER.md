@@ -10,13 +10,10 @@ cd_values[0] = element size in bytes
 cd_values[1] = 0 for SHUFFLE, 1 for BITSHUFFLE
 ```
 
-The plugin source is `hdf5_s3d_filter.c`; the compiled Windows DLL is
-`tools/hdf5_plugin/s3d_hdf5_filter.dll`. `hdf5_filter.py` registers the DLL
-with h5py and creates filtered datasets.
-
-The repository deliberately does not commit binaries, so the DLL is not
-present after a fresh clone. Build it locally, or download an asset attached
-to a GitHub Release.
+The plugin source is `hdf5_s3d_filter.c`; a prebuilt Windows x86-64 DLL is
+included at `tools/hdf5_plugin/s3d_hdf5_filter.dll` (also attached to the
+GitHub Release). `hdf5_filter.py` registers the DLL with h5py and creates
+filtered datasets.
 
 Build prerequisites on Windows:
 

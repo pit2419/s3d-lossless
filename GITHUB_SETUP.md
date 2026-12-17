@@ -71,14 +71,9 @@ blosc2
 lidar
 ```
 
-## 3. Optional prebuilt Windows HDF5 plugin asset
+## 3. Prebuilt Windows HDF5 plugin
 
-The DLL is not committed to the repository. To make it available without a
-local build, attach the locally built file to the GitHub Release:
-
-```text
-tools/hdf5_plugin/s3d_hdf5_filter.dll
-```
-
-The plugin is currently Windows x86-64 only and covers the fast/balanced
-Blosc2 path. Build instructions are in `HDF5_FILTER.md`.
+The Windows x86-64 DLL is committed at
+`tools/hdf5_plugin/s3d_hdf5_filter.dll` and is attached to the release
+assets by the release workflow. It covers the fast/balanced Blosc2 path;
+build instructions are in `HDF5_FILTER.md`.
