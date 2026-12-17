@@ -13,7 +13,7 @@ organized range image 或三维传感器张量），但本仓库没有做过汽�
 
 项目主页：<https://pit2419.github.io/s3d-lossless/>  
 基准展示：[`BENCHMARKS.md`](BENCHMARKS.md)  
-发布说明：[`RELEASE_NOTES_v1.0.0-beta.3.md`](RELEASE_NOTES_v1.0.0-beta.3.md)
+发布说明：[`RELEASE_NOTES_v1.0.0-beta.4.md`](RELEASE_NOTES_v1.0.0-beta.4.md)
 
 **选哪个档？** 要快用 `fast`，常规归档用 `archive`，想再多省一点用
 `balanced`，只有特别在意体积、不在意耗时的时候才用 `archive_max`。
