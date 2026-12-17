@@ -1,0 +1,42 @@
+name: build-hdf5-plugin
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libhdf5-dev pkg-config
+          python -m pip install blosc2
+      - name: Build plugin
+        run: bash scripts/build_hdf5_filter.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s3d-hdf5-filter-linux-x86_64
+          path: build/s3d_hdf5_filter.so
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          brew install hdf5 pkg-config
+          python -m pip install blosc2
+      - name: Build plugin
+        run: bash scripts/build_hdf5_filter.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s3d-hdf5-filter-macos-arm64
+          path: build/s3d_hdf5_filter.dylib

@@ -62,6 +62,17 @@ Blosc2 development packages (`-shared -fPIC`), and place the resulting
 library where the loader can find it. The current release has only been
 tested on Windows x86-64.
 
+An experimental helper is provided:
+
+```bash
+bash scripts/build_hdf5_filter.sh
+```
+
+It requires `pkg-config`, a matching HDF5 development installation, and the
+`blosc2` Python package. The `build-hdf5-plugin` GitHub Actions workflow is a
+manual-dispatch build for Ubuntu and macOS; verify the produced library
+against the matching HDF5 runtime before using it in production.
+
 This plugin covers native fast/balanced HDF5 chunks. Archive/archive_max
 remain available through the application-level chunk wrapper
 `hdf5_s3d.py`; a native archive filter is future work.

@@ -10,5 +10,8 @@ numcodecs
 
 # Optional development/benchmark dependencies
 nibabel
+scikit-image
+requests
+matplotlib
 scipy
 psutil

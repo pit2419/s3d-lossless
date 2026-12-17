@@ -13,8 +13,8 @@ gives little or no gain.
 
 Project page: <https://pit2419.github.io/s3d-lossless/>  
 Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)  
-Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.2>  
-Release notes: [`RELEASE_NOTES_v1.0.0-beta.2.md`](RELEASE_NOTES_v1.0.0-beta.2.md)
+Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.3>  
+Release notes: [`RELEASE_NOTES_v1.0.0-beta.3.md`](RELEASE_NOTES_v1.0.0-beta.3.md)
 
 **Which profile?** Use `fast` for speed, `archive` for the recommended
 archive setting, `balanced` for a small extra ratio, and `archive_max` only
@@ -53,6 +53,14 @@ python -m pip install -r requirements.txt
 python examples/quickstart.py
 python -m unittest discover -s tests -p "test_*.py"
 ```
+
+Once PyPI publication is enabled, installation is simply:
+
+```bash
+python -m pip install s3d-lossless
+```
+
+You can also install the wheel attached to the GitHub Release until then.
 
 For a local editable install:
 
@@ -132,6 +140,13 @@ The repository includes:
 - HDF5/Zarr integration tests;
 - streaming/resume and corruption tests;
 - held-out validation and ablation results under `reports/`.
+
+Reproduce the nine-volume benchmark:
+
+```bash
+python scripts/download_benchmark_data.py
+python scripts/reproduce_benchmark.py
+```
 
 The full development repository also contains AT3D and LiDAR experiments:
 <https://github.com/pit2419/at3d-s3d-lidar>.

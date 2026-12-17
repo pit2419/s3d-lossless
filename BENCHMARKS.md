@@ -87,3 +87,18 @@ The core API is in [`s3d.py`](s3d.py); install dependencies with
 The benchmark numbers are from the development machine
 (Windows x64, Python 3.12, 8 logical CPUs). Timings are single-run wall-clock
 measurements and will vary by hardware, data, and cache state.
+
+To reproduce the nine-volume profile table:
+
+```bash
+python scripts/download_benchmark_data.py
+python scripts/reproduce_benchmark.py
+```
+
+The first command fetches the public scikit-image and OpenMind files into
+`real_3d_data/`; the second writes
+`reports/reproduced_s3d_profiles_report.json`.
+
+`archive` reproduction requires `7zr` (7-Zip CLI). If it is unavailable,
+S3D falls back to its slower built-in LZMA path, so the archive size/time
+will not match the table above.
