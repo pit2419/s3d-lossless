@@ -16,6 +16,10 @@ Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)
 Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.1>  
 Release notes: [`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)
 
+**Which profile?** Use `fast` for speed, `archive` for the recommended
+archive setting, `balanced` for a small extra ratio, and `archive_max` only
+when maximum compression matters more than time.
+
 ## What it does
 
 - Stores a versioned S3D V1 header with dtype, shape, transform, codec and
@@ -40,11 +44,20 @@ automotive data that is already a typed 3-D array (for example an organized
 range image or a 3-D sensor tensor), but this use has not been benchmarked
 here. Do not treat it as a proven automotive point-cloud format.
 
-## Quick start
+## Quick start (from git)
 
 ```bash
+git clone https://github.com/pit2419/s3d-lossless.git
+cd s3d-lossless
 python -m pip install -r requirements.txt
 python examples/quickstart.py
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+For a local editable install:
+
+```bash
+python -m pip install -e .
 ```
 
 Basic API:

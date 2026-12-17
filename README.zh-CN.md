@@ -15,6 +15,9 @@ organized range image 或三维传感器张量），但本仓库没有做过汽�
 基准展示：[`BENCHMARKS.md`](BENCHMARKS.md)  
 发布说明：[`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)
 
+**选哪个档？** 要快用 `fast`，常规归档用 `archive`，想再多省一点用
+`balanced`，只有特别在意体积、不在意耗时的时候才用 `archive_max`。
+
 ## 功能
 
 - S3D V1 容器：dtype、shape、transform、codec、CRC-32；
@@ -27,11 +30,20 @@ organized range image 或三维传感器张量），但本仓库没有做过汽�
 - 逐位保留 float32 的 NaN payload、正负零和特殊位模式；
 - 独立解码器、分块流式/断点续传、HDF5/Zarr 适配和原生 HDF5 filter 源码。
 
-## 快速开始
+## 从 git 开始
 
 ```bash
+git clone https://github.com/pit2419/s3d-lossless.git
+cd s3d-lossless
 python -m pip install -r requirements.txt
 python examples/quickstart.py
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+本地可编辑安装：
+
+```bash
+python -m pip install -e .
 ```
 
 ```python
