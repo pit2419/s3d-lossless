@@ -20,6 +20,15 @@ Release notes: [`RELEASE_NOTES_v1.0.0-beta.4.md`](RELEASE_NOTES_v1.0.0-beta.4.md
 archive setting, `balanced` for a small extra ratio, and `archive_max` only
 when maximum compression matters more than time.
 
+## In plain terms
+
+S3D takes a typed 3-D array, rearranges its bytes or bits so that similar
+values sit closer together, and then runs a standard lossless codec on the
+result. It stores the dtype, shape, transform, codec and checksum, so the
+decoder can reconstruct the original array byte-for-byte. The underlying
+codecs are mature tools; S3D's contribution is the 3-D-aware reversible
+preprocessing and the profile/selection policy around them.
+
 ## What it does
 
 - Stores a versioned S3D V1 header with dtype, shape, transform, codec and
