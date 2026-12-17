@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3D — bit-exact lossless compression for 3D numerical arrays</title>
+  <meta name="description" content="S3D is a focused bit-exact lossless compressor for 3D scientific and medical numerical arrays, with HDF5 and Zarr integrations.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Lossless 3D scientific data compression</div>
+    <h1>S3D</h1>
+    <p class="lede">
+      A focused, bit-exact lossless compressor for 3D numerical arrays:
+      CT/MRI, microscopy stacks, simulation grids, and other typed data.
+      Four speed/ratio profiles, an independent decoder, and HDF5/Zarr paths.
+    </p>
+    <div class="actions">
+      <a class="button" href="https://github.com/pit2419/s3d-lossless">GitHub repository</a>
+      <a class="button secondary" href="https://github.com/pit2419/s3d-lossless/blob/main/BENCHMARKS.md">Benchmark results</a>
+      <a class="button secondary" href="https://github.com/pit2419/s3d-lossless/blob/main/S3D_FORMAT_V1.md">Format specification</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it is</h2>
+    <div class="grid">
+      <div class="card"><h3>Bit-exact</h3><p class="muted">Preserves float32/float64 bit patterns, including signed zero, NaN payloads, and infinities.</p></div>
+      <div class="card"><h3>3D-aware transforms</h3><p class="muted">No filter, Byte Shuffle, Bitshuffle, 3D Lorenzo prediction, and sparse coordinate coding.</p></div>
+      <div class="card"><h3>Four profiles</h3><p class="muted">fast, balanced, archive, and archive_max give explicit speed/ratio choices.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>First benchmark snapshot</h2>
+    <p class="muted">Nine real volumes, 113,016,832 bytes total. Windows x64, Python 3.12, 8 logical CPUs.</p>
+    <img src="assets/benchmark_profiles.svg" alt="S3D compression size and encode time by profile">
+    <table>
+      <tr><th>Profile</th><th>Output</th><th>Encode time</th><th>Decode time</th></tr>
+      <tr><td>fast</td><td>42,223,173 B</td><td>0.858 s</td><td>0.217 s</td></tr>
+      <tr><td>balanced</td><td>42,160,403 B</td><td>1.327 s</td><td>0.212 s</td></tr>
+      <tr><td>archive (preset 5)</td><td>37,180,580 B</td><td>30.092 s</td><td>2.391 s</td></tr>
+      <tr><td>archive_max</td><td>36,431,932 B</td><td>163.995 s</td><td>1.907 s</td></tr>
+    </table>
+    <p class="muted">S3D fast/balanced use native Blosc2 backends; archive uses multithreaded 7-Zip LZMA2. The results are data-dependent and are not a claim of universal superiority.</p>
+  </section>
+
+  <section>
+    <h2>Quick start</h2>
+    <pre><code>python -m pip install -r requirements.txt
+python examples/quickstart.py</code></pre>
+    <pre><code>import numpy as np
+import s3d
+
+arr = np.arange(16 * 16 * 16, dtype=np.float32).reshape(16, 16, 16)
+blob = s3d.compress(arr, mode="fast")
+assert s3d.decompress(blob) == arr.tobytes()</code></pre>
+  </section>
+
+  <section>
+    <h2>Documentation</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="https://github.com/pit2419/s3d-lossless/blob/main/S3D_FORMAT_V1.md">Format V1</a></h3><p class="muted">Frozen header, transforms, codec IDs, CRC and compatibility rules.</p></div>
+      <div class="card"><h3><a href="https://github.com/pit2419/s3d-lossless/blob/main/HDF5_FILTER.md">HDF5 filter</a></h3><p class="muted">Native HDF5 filter source for fast/balanced Blosc2 chunks.</p></div>
+      <div class="card"><h3><a href="https://github.com/pit2419/at3d-s3d-lidar">Full research suite</a></h3><p class="muted">AT3D, S3D and LiDAR experiments and detailed reports.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scope and limitations</h2>
+    <p class="muted">
+      S3D is not a general-purpose compressor for text, images, video, or
+      arbitrary files. It is a research/engineering Beta. The native HDF5
+      filter currently covers fast/balanced; larger independent datasets and
+      real multi-platform CI are still needed before production use.
+    </p>
+  </section>
+
+  <footer>
+    Apache-2.0 · <a href="https://github.com/pit2419/s3d-lossless">github.com/pit2419/s3d-lossless</a>
+  </footer>
+</main>
+</body>
+</html>

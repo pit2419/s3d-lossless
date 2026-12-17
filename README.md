@@ -7,6 +7,11 @@ microscopy stacks, simulation grids, and other `(z, x, y)` numeric arrays.
 It is not a general-purpose file compressor and it is not intended for text,
 images, video, or arbitrary file archives.
 
+Project page: <https://pit2419.github.io/s3d-lossless/>  
+Technical blog: [`blog/introducing-s3d.md`](blog/introducing-s3d.md)  
+Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)  
+Release notes: [`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)
+
 ## What it does
 
 - Stores a versioned S3D V1 header with dtype, shape, transform, codec and

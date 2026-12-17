@@ -1,0 +1,20 @@
+name: s3d-release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "S3D v1.0.0-beta.1"
+          body_path: RELEASE_NOTES_v1.0.0-beta.1.md
