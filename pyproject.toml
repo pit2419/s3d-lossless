@@ -10,6 +10,22 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 keywords = ["compression", "lossless", "3d", "scientific-data", "hdf5", "zarr"]
+dependencies = [
+    "numpy>=1.24",
+    "zstandard>=0.21",
+    "blosc2>=2.0",
+]
+
+[project.urls]
+Homepage = "https://pit2419.github.io/s3d-lossless/"
+Repository = "https://github.com/pit2419/s3d-lossless"
+Issues = "https://github.com/pit2419/s3d-lossless/issues"
+
+[project.optional-dependencies]
+hdf5 = ["h5py>=3.8", "zarr>=3.0", "numcodecs>=0.12"]
+accelerate = ["numba>=0.58"]
+benchmark = ["nibabel", "scikit-image", "requests", "matplotlib", "scipy", "psutil"]
+dev = ["pytest"]
 
 [tool.setuptools]
 py-modules = [
