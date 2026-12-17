@@ -2,7 +2,14 @@
 
 **S3D 面向三维科学/医学数值数组的逐位无损压缩器。**
 适合 CT/MRI、显微图像栈、仿真网格等有明确 dtype 和 `(z, x, y)` 布局的
-三维数值数据；它不是通用文件压缩器，不适合文本、图片、视频和普通压缩包。
+三维数值数据；它不是通用文件压缩器。技术上，任意字节都可以重新映射成三维
+字节数组后交给 S3D 做无损压缩，但对文本、图片、视频和已经压缩过的媒体，
+它一般不如专用工具；这些格式往往已有熵编码，再次无损压缩收益很小。
+
+**汽车和 LiDAR 数据：** 汽车点云应使用完整仓库中的独立 `lidar_engine`，
+不是 S3D。S3D 潜在可以处理本身已经是 typed 三维数组的汽车数据（例如
+organized range image 或三维传感器张量），但本仓库没有做过汽车数据基准；
+不要把它当成已验证的汽车点云格式。
 
 项目主页：<https://pit2419.github.io/s3d-lossless/>  
 基准展示：[`BENCHMARKS.md`](BENCHMARKS.md)  
@@ -48,6 +55,10 @@ assert s3d.decompress(blob) == arr.tobytes()
 | balanced | 42,160,403 B | 1.31 s | 0.22 s |
 | archive | 37,180,580 B | 30.09 s | 2.39 s |
 | archive_max | 36,431,932 B | 163.99 s | 1.91 s |
+
+**说明：** 速度优化针对默认的 `archive` 档。`archive_max` 是旧的穷举
+路径，为最大压缩率保留，速度慢是有意为之；需要快速归档时应使用
+`archive` 和 `archive_preset=5` 或更小 preset。
 
 详细数字见 `reports/s3d_profiles_report.json`。`archive` 需要 `7zr`，
 否则会退回较慢的内置 LZMA 路径。

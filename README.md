@@ -4,8 +4,12 @@
 numerical arrays.** It is designed for typed volumes such as CT/MRI data,
 microscopy stacks, simulation grids, and other `(z, x, y)` numeric arrays.
 
-It is not a general-purpose file compressor and it is not intended for text,
-images, video, or arbitrary file archives.
+**Scope:** S3D is optimized for typed 3-D numerical arrays, not for general
+unstructured files. It can technically operate on arbitrary bytes if you map
+them to a 3-D byte array, but for text, images, video, or already-compressed
+media it is generally not competitive with dedicated tools. Those formats
+often already contain entropy-coded data, so further lossless compression
+gives little or no gain.
 
 Project page: <https://pit2419.github.io/s3d-lossless/>  
 Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)  
@@ -27,6 +31,14 @@ Release notes: [`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md
   payloads, and infinities.
 - Includes an independent decoder, chunked streaming with resume, HDF5/Zarr
   adapters, and a native HDF5 filter plugin source.
+
+### Automotive and LiDAR data
+
+Automotive LiDAR point-cloud data is handled by the separate `lidar_engine`
+in the full research repository, not by S3D. S3D can potentially compress
+automotive data that is already a typed 3-D array (for example an organized
+range image or a 3-D sensor tensor), but this use has not been benchmarked
+here. Do not treat it as a proven automotive point-cloud format.
 
 ## Quick start
 
@@ -65,6 +77,11 @@ Measured on 9 real volumes, 113,016,832 bytes total:
 | balanced | 42,160,403 B | 1.31 s | 0.22 s | native shuffle/bitshuffle |
 | archive | 37,180,580 B | 30.09 s | 2.39 s | 7-Zip LZMA2, preset 5 |
 | archive_max | 36,431,932 B | 163.99 s | 1.91 s | legacy exhaustive search |
+
+**Important:** the speed optimization was applied to the default `archive`
+profile. `archive_max` is the old exhaustive S3D path, intentionally kept for
+maximum compression; it is expected to be much slower. If you want the fast
+archive setting, use `archive` with `archive_preset=5` (or a smaller preset).
 
 The timings above depend on data and hardware. See
 [`reports/s3d_profiles_report.json`](reports/s3d_profiles_report.json).

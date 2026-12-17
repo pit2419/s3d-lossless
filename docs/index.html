@@ -71,10 +71,13 @@ assert s3d.decompress(blob) == arr.tobytes()</code></pre>
   <section>
     <h2>Scope and limitations</h2>
     <p class="muted">
-      S3D is not a general-purpose compressor for text, images, video, or
-      arbitrary files. It is a research/engineering Beta. The native HDF5
-      filter currently covers fast/balanced; larger independent datasets and
-      real multi-platform CI are still needed before production use.
+      S3D is optimized for typed 3-D numerical arrays. Any bytes can be
+      reshaped into a 3-D byte array and processed losslessly, but for text,
+      images, video, or already-compressed media it is generally not
+      competitive with dedicated tools. It is a research/engineering Beta;
+      the native HDF5 filter currently covers fast/balanced; larger
+      independent datasets and real multi-platform CI are still needed
+      before production use.
     </p>
   </section>
 
