@@ -1,0 +1,67 @@
+# S3D
+
+**S3D 面向三维科学/医学数值数组的逐位无损压缩器。**
+适合 CT/MRI、显微图像栈、仿真网格等有明确 dtype 和 `(z, x, y)` 布局的
+三维数值数据；它不是通用文件压缩器，不适合文本、图片、视频和普通压缩包。
+
+## 功能
+
+- S3D V1 容器：dtype、shape、transform、codec、CRC-32；
+- 可逆变换：NONE、Byte Shuffle、Bitshuffle、三维 Lorenzo、Sparse；
+- 四档：
+  - `fast`：Blosc2 原生 shuffle + Zstd；
+  - `balanced`：Blosc2 原生 shuffle/bitshuffle；
+  - `archive`：7-Zip 多线程 LZMA2，默认 preset 5；
+  - `archive_max`：旧的穷举候选路径；
+- 逐位保留 float32 的 NaN payload、正负零和特殊位模式；
+- 独立解码器、分块流式/断点续传、HDF5/Zarr 适配和原生 HDF5 filter 源码。
+
+## 快速开始
+
+```bash
+python -m pip install -r requirements.txt
+python examples/quickstart.py
+```
+
+```python
+import numpy as np
+import s3d
+
+arr = np.arange(16 * 16 * 16, dtype=np.float32).reshape(16, 16, 16)
+blob = s3d.compress(arr, mode="fast")
+assert s3d.decompress(blob) == arr.tobytes()
+```
+
+原始字节输入需要显式给出 `dtype` 和 `shape=(nx, ny, nz)`。
+
+## 性能
+
+9 个真实三维体数据，总计 113,016,832 字节：
+
+| 档位 | 输出 | 编码时间 | 解码时间 |
+|---|---:|---:|---:|
+| fast | 42,223,173 B | 0.86 s | 0.22 s |
+| balanced | 42,160,403 B | 1.31 s | 0.22 s |
+| archive | 37,180,580 B | 30.09 s | 2.39 s |
+| archive_max | 36,431,932 B | 163.99 s | 1.91 s |
+
+详细数字见 `reports/s3d_profiles_report.json`。`archive` 需要 `7zr`，
+否则会退回较慢的内置 LZMA 路径。
+
+## 文档
+
+- [S3D_FORMAT_V1.md](S3D_FORMAT_V1.md)：完整格式规范；
+- [HDF5_FILTER.md](HDF5_FILTER.md)：原生 HDF5 filter 构建；
+- [s3d_independent.py](s3d_independent.py)：独立解码器；
+- [structured_stream.py](structured_stream.py)：分块流式容器；
+- [hdf5_s3d.py](hdf5_s3d.py)、[s3d_zarr_codec.py](s3d_zarr_codec.py)：HDF5/Zarr 适配。
+
+## 状态
+
+这是研究/工程 Beta，不是成熟商业产品。原生 HDF5 插件目前只覆盖
+fast/balanced；跨平台 CI 还需要在 Linux/macOS 实际运行；更大规模外部
+数据验证仍在继续。
+
+## 许可证
+
+Apache-2.0；第三方组件仍遵循各自许可证。

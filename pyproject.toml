@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s3d-lossless"
+version = "1.0.0b1"
+description = "Bit-exact lossless compression for 3D scientific numerical arrays"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["compression", "lossless", "3d", "scientific-data", "hdf5", "zarr"]
+
+[tool.setuptools]
+py-modules = [
+    "s3d",
+    "structured_engine",
+    "s3d_codecs",
+    "s3d_independent",
+    "structured_stream",
+    "s3d_zarr_codec",
+    "hdf5_s3d",
+    "hdf5_filter",
+]

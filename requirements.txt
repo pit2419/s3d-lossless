@@ -1,0 +1,14 @@
+numpy
+zstandard
+blosc2
+numba
+
+# Optional integrations
+h5py
+zarr
+numcodecs
+
+# Optional development/benchmark dependencies
+nibabel
+scipy
+psutil
