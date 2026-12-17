@@ -8,7 +8,6 @@ It is not a general-purpose file compressor and it is not intended for text,
 images, video, or arbitrary file archives.
 
 Project page: <https://pit2419.github.io/s3d-lossless/>  
-Technical blog: [`blog/introducing-s3d.md`](blog/introducing-s3d.md)  
 Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)  
 Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.1>  
 Release notes: [`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)

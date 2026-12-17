@@ -5,7 +5,6 @@
 三维数值数据；它不是通用文件压缩器，不适合文本、图片、视频和普通压缩包。
 
 项目主页：<https://pit2419.github.io/s3d-lossless/>  
-英文技术博客：[`blog/introducing-s3d.md`](blog/introducing-s3d.md)  
 基准展示：[`BENCHMARKS.md`](BENCHMARKS.md)  
 发布说明：[`RELEASE_NOTES_v1.0.0-beta.1.md`](RELEASE_NOTES_v1.0.0-beta.1.md)
 
