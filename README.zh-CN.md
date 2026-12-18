@@ -33,7 +33,8 @@ S3D 接收一个有明确 dtype 和三维形状的数组，先把字节或比特
 - 四档：
   - `fast`：Blosc2 原生 shuffle + Zstd；
   - `balanced`：Blosc2 原生 shuffle/bitshuffle；
-  - `archive`：7-Zip 多线程 LZMA2，默认 preset 5；
+  - `archive`：7-Zip 多线程 LZMA2，默认 preset 5；大体积数据用有限的
+    z 层抽样评估候选变换；
   - `archive_max`：旧的 Top-K 候选路径（默认是快速筛选，不是完整穷举所有组合）；
 - 逐位保留 float32 的 NaN payload、正负零和特殊位模式；
 - 独立解码器、分块流式/断点续传、HDF5/Zarr 适配、原生 HDF5 filter 源码

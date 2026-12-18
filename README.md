@@ -38,7 +38,8 @@ preprocessing and the profile/selection policy around them.
 - Provides four speed/ratio profiles:
   - `fast`: native Blosc2 shuffle + Zstd, speed-priority;
   - `balanced`: native Blosc2 shuffle/bitshuffle candidates;
-  - `archive`: 7-Zip multithreaded LZMA2 + cheap transform selection;
+  - `archive`: 7-Zip multithreaded LZMA2 + cheap transform selection
+    (bounded z-layer sampling for large volumes);
   - `archive_max`: legacy Top-K candidate search (fast transform screening,
     not an exhaustive all-combination search).
 - Preserves integer and IEEE-754 bit patterns, including signed zero, NaN
