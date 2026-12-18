@@ -100,7 +100,8 @@ preset 9。旧的 Python-LZMA Top-K 路径仍保留为 `archive_max_legacy`，
 - [S3D_FORMAT_V1.md](S3D_FORMAT_V1.md)：完整格式规范；
 - [HDF5_FILTER.md](HDF5_FILTER.md)：原生 HDF5 filter 构建；
 - [s3d_independent.py](s3d_independent.py)：独立解码器；
-- [structured_stream.py](structured_stream.py)：分块流式容器；
+- [structured_stream.py](structured_stream.py)：分块流式容器；支持
+  `--flush-every` 检查点间隔（默认每 4 个区块）和可选 `--fsync` 持久化；
 - [hdf5_s3d.py](hdf5_s3d.py)、[s3d_zarr_codec.py](s3d_zarr_codec.py)：HDF5/Zarr 适配。
 
 ## 状态

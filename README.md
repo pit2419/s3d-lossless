@@ -141,7 +141,8 @@ supports both the single-volume S3D V1 container and the `S3S1` chunked stream.
   [`HDF5_FILTER.md`](HDF5_FILTER.md).
 - [`s3d_zarr_codec.py`](s3d_zarr_codec.py): numcodecs/Zarr v2 codec.
 - [`structured_stream.py`](structured_stream.py): z-chunked streaming
-  container with `.part` resume.
+  container with `.part` resume, configurable checkpoint flushing
+  (`--flush-every`, default 4 chunks) and optional `--fsync`.
 
 The native HDF5 plugin currently covers fast/balanced; archive and
 archive_max remain available through the application-level HDF5 wrapper.
