@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "s3d-lossless"
-version = "1.0.0b4"
+version = "1.0.0b5"
 description = "Bit-exact lossless compression for 3D scientific numerical arrays"
 readme = "README.md"
 requires-python = ">=3.10"

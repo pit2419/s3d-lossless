@@ -13,8 +13,8 @@ gives little or no gain.
 
 Project page: <https://pit2419.github.io/s3d-lossless/>  
 Benchmarks: [`BENCHMARKS.md`](BENCHMARKS.md)  
-Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.4>  
-Release notes: [`RELEASE_NOTES_v1.0.0-beta.4.md`](RELEASE_NOTES_v1.0.0-beta.4.md)
+Release: <https://github.com/pit2419/s3d-lossless/releases/tag/v1.0.0-beta.5>  
+Release notes: [`RELEASE_NOTES_v1.0.0-beta.5.md`](RELEASE_NOTES_v1.0.0-beta.5.md)
 
 **Which profile?** Use `fast` for speed, `archive` for the recommended
 archive setting, `balanced` for a small extra ratio, and `archive_max` only
@@ -66,13 +66,13 @@ python examples/quickstart.py
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Once PyPI publication is enabled, installation is simply:
+Install from PyPI:
 
 ```bash
 python -m pip install s3d-lossless
 ```
 
-You can also install the wheel attached to the GitHub Release until then.
+You can also install the wheel attached to the GitHub Release.
 
 For a local editable install:
 
