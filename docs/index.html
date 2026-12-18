@@ -34,22 +34,22 @@
   </section>
 
   <section>
-    <h2>First benchmark snapshot</h2>
-    <p class="muted">Nine real volumes, 113,016,832 bytes total. Windows x64, Python 3.12, 8 logical CPUs.</p>
+    <h2>Benchmark results</h2>
+    <p class="muted">Nine real volumes, 113,016,832 bytes total. Windows x64, Python 3.12, 8 logical CPUs. One warm-up pass plus five timed runs; values are medians.</p>
     <img src="assets/benchmark_profiles.svg" alt="S3D compression size and encode time by profile">
     <table>
       <tr><th>Profile</th><th>Output</th><th>Encode time</th><th>Decode time</th></tr>
-      <tr><td>fast</td><td>42,223,173 B</td><td>0.858 s</td><td>0.217 s</td></tr>
-      <tr><td>balanced</td><td>42,160,403 B</td><td>1.327 s</td><td>0.212 s</td></tr>
-      <tr><td>archive (preset 5)</td><td>37,180,580 B</td><td>30.092 s</td><td>2.391 s</td></tr>
-      <tr><td>archive_max</td><td>36,431,932 B</td><td>163.995 s</td><td>1.907 s</td></tr>
+      <tr><td>fast</td><td>42,223,173 B</td><td>0.881 s</td><td>0.234 s</td></tr>
+      <tr><td>balanced</td><td>42,160,403 B</td><td>1.299 s</td><td>0.213 s</td></tr>
+      <tr><td>archive (preset 5)</td><td>37,180,580 B</td><td>25.430 s</td><td>2.198 s</td></tr>
+      <tr><td>archive_max</td><td>36,941,159 B</td><td>41.770 s</td><td>2.147 s</td></tr>
     </table>
-    <p class="muted">S3D fast/balanced use native Blosc2 backends; archive uses multithreaded 7-Zip LZMA2. The results are data-dependent and are not a claim of universal superiority.</p>
+    <p class="muted">S3D fast/balanced use native Blosc2 backends; archive uses multithreaded 7-Zip LZMA2 preset 5; archive_max uses multithreaded 7-Zip LZMA2 preset 9 over two ranked candidates. The results are data-dependent and are not a claim of universal superiority.</p>
   </section>
 
   <section>
     <h2>Quick start</h2>
-    <pre><code>python -m pip install -r requirements.txt
+    <pre><code>python -m pip install s3d-lossless
 python examples/quickstart.py</code></pre>
     <pre><code>import numpy as np
 import s3d

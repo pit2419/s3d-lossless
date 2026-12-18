@@ -116,8 +116,7 @@ median of the total encode/decode times. `archive_max` now uses the same
 multithreaded 7-Zip LZMA2 backend as `archive`, but evaluates two ranked
 transform candidates at preset 9. The old Python-LZMA Top-K path is still
 available as `archive_max_legacy` for maximum-ratio experiments; it is much
-slower and was measured at 36,431,932 B / 163.99 s before the native path was
-added.
+slower than the native archive_max path.
 
 The timings above depend on data and hardware. See
 [`reports/s3d_profiles_median5_report.json`](reports/s3d_profiles_median5_report.json).

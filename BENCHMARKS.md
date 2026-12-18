@@ -1,7 +1,7 @@
-# S3D Benchmarks (v1.0.0-beta.1)
+# S3D Benchmarks (v1.0.0-beta.5)
 
-This is the first public benchmark snapshot. The goal is to show the
-speed/ratio trade-off honestly, not to claim a universal compression win.
+This is the public benchmark snapshot for v1.0.0-beta.5. The goal is to show
+the speed/ratio trade-off honestly, not to claim a universal compression win.
 
 ## Dataset
 
@@ -18,8 +18,8 @@ development repository.
 
 ## Profile trade-off
 
-The chart is generated from the earlier single-run snapshot
-[`reports/s3d_profiles_report.json`](reports/s3d_profiles_report.json).
+The chart is generated from
+[`reports/s3d_profiles_median5_report.json`](reports/s3d_profiles_median5_report.json).
 
 ![S3D profile benchmark](docs/assets/benchmark_profiles.png)
 
@@ -33,12 +33,14 @@ The chart is generated from the earlier single-run snapshot
 The table reports the median of one warm-up pass plus five measured runs
 (`reports/s3d_profiles_median5_report.json`). `archive_max` now uses
 multithreaded 7-Zip LZMA2 preset 9 over two ranked candidate transforms.
-The legacy Python-LZMA Top-K path is available as `archive_max_legacy`; its
-earlier result was 36,431,932 B / 163.995 s.
+The legacy Python-LZMA Top-K path remains available as
+`archive_max_legacy` for maximum-ratio experiments.
 
 ## Archive preset sweep
 
-The `archive` profile can trade more time for a smaller file:
+The `archive` profile can trade more time for a smaller file. The preset
+sweep below is an earlier single-run tuning sweep; the median archive result
+for preset 5 is 25.430 s in the table above.
 
 | `archive_preset` | Compressed bytes | Encode time |
 |---:|---:|---:|
@@ -76,7 +78,7 @@ were also compressed and decoded losslessly:
 | `fast` | 209,987 B |
 | `balanced` | 209,987 B |
 | `archive` | 198,564 B |
-| `archive_max` | 197,796 B |
+| `archive_max` | 198,365 B |
 
 Full details are in
 [`reports/s3d_validation_report.json`](reports/s3d_validation_report.json).

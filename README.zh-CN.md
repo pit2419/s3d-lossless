@@ -90,7 +90,7 @@ assert s3d.decompress(blob) == arr.tobytes()
 表中数字来自一次预热加五次计时后的中位数。`archive_max` 现在和
 `archive` 一样使用多线程 7-Zip LZMA2，但对抽样排序后的两个候选使用
 preset 9。旧的 Python-LZMA Top-K 路径仍保留为 `archive_max_legacy`，
-用于需要最大压缩率的实验；它在原报告中是 36,431,932 B / 163.99 s。
+用于需要最大压缩率的实验；它比新的原生 archive_max 路径慢很多。
 
 详细数字见 `reports/s3d_profiles_median5_report.json`。`archive` 需要 `7zr`，
 否则会退回较慢的内置 LZMA 路径。
