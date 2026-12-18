@@ -34,7 +34,7 @@ S3D 接收一个有明确 dtype 和三维形状的数组，先把字节或比特
   - `fast`：Blosc2 原生 shuffle + Zstd；
   - `balanced`：Blosc2 原生 shuffle/bitshuffle；
   - `archive`：7-Zip 多线程 LZMA2，默认 preset 5；
-  - `archive_max`：旧的穷举候选路径；
+  - `archive_max`：旧的 Top-K 候选路径（默认是快速筛选，不是完整穷举所有组合）；
 - 逐位保留 float32 的 NaN payload、正负零和特殊位模式；
 - 独立解码器、分块流式/断点续传、HDF5/Zarr 适配、原生 HDF5 filter 源码
   和预编译 Windows DLL。
@@ -85,8 +85,10 @@ assert s3d.decompress(blob) == arr.tobytes()
 | archive | 37,180,580 B | 30.09 s | 2.39 s |
 | archive_max | 36,431,932 B | 163.99 s | 1.91 s |
 
-**说明：** 速度优化针对默认的 `archive` 档。`archive_max` 是旧的穷举
-路径，为最大压缩率保留，速度慢是有意为之；需要快速归档时应使用
+**说明：** 速度优化针对默认的 `archive` 档。`archive_max` 是旧的 Top-K
+路径，为最大压缩率保留，速度慢是有意为之；只有调用
+`structured_engine.compress_raw(..., selection="full")` 才会进行完整候选
+筛选。需要快速归档时应使用
 `archive` 和 `archive_preset=5` 或更小 preset。
 
 详细数字见 `reports/s3d_profiles_report.json`。`archive` 需要 `7zr`，

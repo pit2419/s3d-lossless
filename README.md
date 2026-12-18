@@ -39,7 +39,8 @@ preprocessing and the profile/selection policy around them.
   - `fast`: native Blosc2 shuffle + Zstd, speed-priority;
   - `balanced`: native Blosc2 shuffle/bitshuffle candidates;
   - `archive`: 7-Zip multithreaded LZMA2 + cheap transform selection;
-  - `archive_max`: exhaustive legacy S3D candidate selection.
+  - `archive_max`: legacy Top-K candidate search (fast transform screening,
+    not an exhaustive all-combination search).
 - Preserves integer and IEEE-754 bit patterns, including signed zero, NaN
   payloads, and infinities.
 - Includes an independent decoder, chunked streaming with resume, HDF5/Zarr
@@ -106,11 +107,13 @@ Measured on 9 real volumes, 113,016,832 bytes total:
 | fast | 42,223,173 B | 0.86 s | 0.22 s | native Blosc2 shuffle+Zstd |
 | balanced | 42,160,403 B | 1.31 s | 0.22 s | native shuffle/bitshuffle |
 | archive | 37,180,580 B | 30.09 s | 2.39 s | 7-Zip LZMA2, preset 5 |
-| archive_max | 36,431,932 B | 163.99 s | 1.91 s | legacy exhaustive search |
+| archive_max | 36,431,932 B | 163.99 s | 1.91 s | legacy Top-K search |
 
 **Important:** the speed optimization was applied to the default `archive`
-profile. `archive_max` is the old exhaustive S3D path, intentionally kept for
-maximum compression; it is expected to be much slower. If you want the fast
+profile. `archive_max` is the old Top-K S3D path, intentionally kept for
+maximum compression; it is expected to be much slower. It uses the default
+fast transform screening unless a caller explicitly passes
+`selection="full"` to `structured_engine.compress_raw`. If you want the fast
 archive setting, use `archive` with `archive_preset=5` (or a smaller preset).
 
 The timings above depend on data and hardware. See

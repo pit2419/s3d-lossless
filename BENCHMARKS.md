@@ -31,7 +31,8 @@ The chart is generated from
 | `archive_max` | 36,431,932 | 163.995 s | 1.907 s | 0.66 MB/s |
 
 `archive` is the recommended middle ground between `fast` and
-`archive_max`; `archive_max` is retained for maximum-ratio offline jobs.
+`archive_max`; `archive_max` is retained for maximum-ratio offline jobs and
+uses the legacy Top-K search.
 
 ## Archive preset sweep
 
