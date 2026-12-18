@@ -35,7 +35,8 @@ S3D 接收一个有明确 dtype 和三维形状的数组，先把字节或比特
   - `balanced`：Blosc2 原生 shuffle/bitshuffle；
   - `archive`：7-Zip 多线程 LZMA2，默认 preset 5；大体积数据用有限的
     z 层抽样评估候选变换；
-  - `archive_max`：旧的 Top-K 候选路径（默认是快速筛选，不是完整穷举所有组合）；
+  - `archive_max`：抽样排序后取 Top-2 候选，使用 7-Zip 多线程 LZMA2
+    preset 9；旧的 Python-LZMA Top-K 路径保留为 `archive_max_legacy`；
 - 逐位保留 float32 的 NaN payload、正负零和特殊位模式；
 - 独立解码器、分块流式/断点续传、HDF5/Zarr 适配、原生 HDF5 filter 源码
   和预编译 Windows DLL。
@@ -81,18 +82,17 @@ assert s3d.decompress(blob) == arr.tobytes()
 
 | 档位 | 输出 | 编码时间 | 解码时间 |
 |---|---:|---:|---:|
-| fast | 42,223,173 B | 0.86 s | 0.22 s |
-| balanced | 42,160,403 B | 1.31 s | 0.22 s |
-| archive | 37,180,580 B | 30.09 s | 2.39 s |
-| archive_max | 36,431,932 B | 163.99 s | 1.91 s |
+| fast | 42,223,173 B | 0.88 s | 0.23 s |
+| balanced | 42,160,403 B | 1.30 s | 0.21 s |
+| archive | 37,180,580 B | 25.43 s | 2.20 s |
+| archive_max | 36,941,159 B | 41.77 s | 2.15 s |
 
-**说明：** 速度优化针对默认的 `archive` 档。`archive_max` 是旧的 Top-K
-路径，为最大压缩率保留，速度慢是有意为之；只有调用
-`structured_engine.compress_raw(..., selection="full")` 才会进行完整候选
-筛选。需要快速归档时应使用
-`archive` 和 `archive_preset=5` 或更小 preset。
+表中数字来自一次预热加五次计时后的中位数。`archive_max` 现在和
+`archive` 一样使用多线程 7-Zip LZMA2，但对抽样排序后的两个候选使用
+preset 9。旧的 Python-LZMA Top-K 路径仍保留为 `archive_max_legacy`，
+用于需要最大压缩率的实验；它在原报告中是 36,431,932 B / 163.99 s。
 
-详细数字见 `reports/s3d_profiles_report.json`。`archive` 需要 `7zr`，
+详细数字见 `reports/s3d_profiles_median5_report.json`。`archive` 需要 `7zr`，
 否则会退回较慢的内置 LZMA 路径。
 
 ## 文档

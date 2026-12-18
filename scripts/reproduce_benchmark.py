@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -48,44 +49,66 @@ def main() -> int:
     )
     p.add_argument("--profiles", default="fast,balanced,archive,archive_max")
     p.add_argument("--archive-preset", type=int, default=5)
+    p.add_argument("--warmup", type=int, default=1)
+    p.add_argument("--repeats", type=int, default=5)
     args = p.parse_args()
     profiles = [x.strip() for x in args.profiles.split(",") if x.strip()]
     transforms = tuple(sorted(engine.TRANSFORM_NAMES))
+    cases = []
+    for name, arr, dtype_name in load_cases(args.data_dir):
+        arr = np.ascontiguousarray(arr)
+        cases.append(
+            (
+                name,
+                arr.tobytes(),
+                dtype_name,
+                (arr.shape[1], arr.shape[2], arr.shape[0]),
+            )
+        )
     results = {}
     for profile in profiles:
-        raw_total = 0
+        encode_runs = []
+        decode_runs = []
         packed_total = 0
-        encode = 0.0
-        decode = 0.0
+        raw_total = sum(len(raw) for _, raw, _, _ in cases)
         lossless = True
-        for name, arr, dtype_name in load_cases(args.data_dir):
-            arr = np.ascontiguousarray(arr)
-            shape = (arr.shape[1], arr.shape[2], arr.shape[0])
-            raw = arr.tobytes()
-            t0 = time.perf_counter()
-            blob, _info = engine.compress_raw(
-                raw,
-                dtype_name,
-                shape,
-                transforms,
-                codecs.DEFAULT_CODECS,
-                selection="fast",
-                profile=profile,
-                archive_preset=args.archive_preset,
-            )
-            t1 = time.perf_counter()
-            restored, _ = engine.decompress_raw(blob)
-            t2 = time.perf_counter()
-            raw_total += len(raw)
-            packed_total += len(blob)
-            encode += t1 - t0
-            decode += t2 - t1
-            lossless = lossless and restored == raw
+        for repeat in range(args.warmup + args.repeats):
+            encode_total = 0.0
+            decode_total = 0.0
+            packed_total = 0
+            for _name, raw, dtype_name, shape in cases:
+                t0 = time.perf_counter()
+                blob, _info = engine.compress_raw(
+                    raw,
+                    dtype_name,
+                    shape,
+                    transforms,
+                    codecs.DEFAULT_CODECS,
+                    selection="fast",
+                    profile=profile,
+                    archive_preset=args.archive_preset,
+                )
+                t1 = time.perf_counter()
+                restored, _ = engine.decompress_raw(blob)
+                t2 = time.perf_counter()
+                encode_total += t1 - t0
+                decode_total += t2 - t1
+                packed_total += len(blob)
+                lossless = lossless and restored == raw
+            if repeat >= args.warmup:
+                encode_runs.append(encode_total)
+                decode_runs.append(decode_total)
+        encode = statistics.median(encode_runs)
+        decode = statistics.median(decode_runs)
         results[profile] = {
             "raw_bytes": raw_total,
             "packed_bytes": packed_total,
+            "warmup": args.warmup,
+            "repeats": args.repeats,
             "encode_seconds": encode,
             "decode_seconds": decode,
+            "encode_seconds_runs": encode_runs,
+            "decode_seconds_runs": decode_runs,
             "encode_mb_s": raw_total / 1048576 / encode if encode else 0.0,
             "decode_mb_s": raw_total / 1048576 / decode if decode else 0.0,
             "lossless": lossless,

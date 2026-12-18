@@ -40,8 +40,9 @@ preprocessing and the profile/selection policy around them.
   - `balanced`: native Blosc2 shuffle/bitshuffle candidates;
   - `archive`: 7-Zip multithreaded LZMA2 + cheap transform selection
     (bounded z-layer sampling for large volumes);
-  - `archive_max`: legacy Top-K candidate search (fast transform screening,
-    not an exhaustive all-combination search).
+  - `archive_max`: Top-2 transform candidates + 7-Zip multithreaded LZMA2
+    preset 9, ranked on a bounded sample; the older Python-LZMA Top-K path
+    remains available as `archive_max_legacy`.
 - Preserves integer and IEEE-754 bit patterns, including signed zero, NaN
   payloads, and infinities.
 - Includes an independent decoder, chunked streaming with resume, HDF5/Zarr
@@ -105,20 +106,21 @@ Measured on 9 real volumes, 113,016,832 bytes total:
 
 | Profile | Output | Encode time | Decode time | Notes |
 |---|---:|---:|---:|---|
-| fast | 42,223,173 B | 0.86 s | 0.22 s | native Blosc2 shuffle+Zstd |
-| balanced | 42,160,403 B | 1.31 s | 0.22 s | native shuffle/bitshuffle |
-| archive | 37,180,580 B | 30.09 s | 2.39 s | 7-Zip LZMA2, preset 5 |
-| archive_max | 36,431,932 B | 163.99 s | 1.91 s | legacy Top-K search |
+| fast | 42,223,173 B | 0.88 s | 0.23 s | native Blosc2 shuffle+Zstd |
+| balanced | 42,160,403 B | 1.30 s | 0.21 s | native shuffle/bitshuffle |
+| archive | 37,180,580 B | 25.43 s | 2.20 s | 7-Zip LZMA2 preset 5, sampled ranking |
+| archive_max | 36,941,159 B | 41.77 s | 2.15 s | Top-2 candidates + 7-Zip LZMA2 preset 9 |
 
-**Important:** the speed optimization was applied to the default `archive`
-profile. `archive_max` is the old Top-K S3D path, intentionally kept for
-maximum compression; it is expected to be much slower. It uses the default
-fast transform screening unless a caller explicitly passes
-`selection="full"` to `structured_engine.compress_raw`. If you want the fast
-archive setting, use `archive` with `archive_preset=5` (or a smaller preset).
+The table uses one warm-up pass followed by five timed runs and reports the
+median of the total encode/decode times. `archive_max` now uses the same
+multithreaded 7-Zip LZMA2 backend as `archive`, but evaluates two ranked
+transform candidates at preset 9. The old Python-LZMA Top-K path is still
+available as `archive_max_legacy` for maximum-ratio experiments; it is much
+slower and was measured at 36,431,932 B / 163.99 s before the native path was
+added.
 
 The timings above depend on data and hardware. See
-[`reports/s3d_profiles_report.json`](reports/s3d_profiles_report.json).
+[`reports/s3d_profiles_median5_report.json`](reports/s3d_profiles_median5_report.json).
 `archive` needs a `7zr` executable; install 7-Zip or place `7zr.exe` under
 `tools/`. Without it, the archive profile falls back to the slower built-in
 LZMA path.

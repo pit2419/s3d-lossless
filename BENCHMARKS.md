@@ -18,21 +18,23 @@ development repository.
 
 ## Profile trade-off
 
-The chart is generated from
+The chart is generated from the earlier single-run snapshot
 [`reports/s3d_profiles_report.json`](reports/s3d_profiles_report.json).
 
 ![S3D profile benchmark](docs/assets/benchmark_profiles.png)
 
 | Profile | Compressed bytes | Encode time | Decode time | Encode speed |
 |---|---:|---:|---:|---:|
-| `fast` | 42,223,173 | 0.858 s | 0.217 s | 125.6 MB/s |
-| `balanced` | 42,160,403 | 1.327 s | 0.212 s | 81.2 MB/s |
-| `archive` (preset 5) | 37,180,580 | 30.092 s | 2.391 s | 3.58 MB/s |
-| `archive_max` | 36,431,932 | 163.995 s | 1.907 s | 0.66 MB/s |
+| `fast` | 42,223,173 | 0.881 s | 0.234 s | 122.3 MB/s |
+| `balanced` | 42,160,403 | 1.299 s | 0.213 s | 83.0 MB/s |
+| `archive` (preset 5) | 37,180,580 | 25.430 s | 2.198 s | 4.24 MB/s |
+| `archive_max` | 36,941,159 | 41.770 s | 2.147 s | 2.58 MB/s |
 
-`archive` is the recommended middle ground between `fast` and
-`archive_max`; `archive_max` is retained for maximum-ratio offline jobs and
-uses the legacy Top-K search.
+The table reports the median of one warm-up pass plus five measured runs
+(`reports/s3d_profiles_median5_report.json`). `archive_max` now uses
+multithreaded 7-Zip LZMA2 preset 9 over two ranked candidate transforms.
+The legacy Python-LZMA Top-K path is available as `archive_max_legacy`; its
+earlier result was 36,431,932 B / 163.995 s.
 
 ## Archive preset sweep
 
@@ -51,8 +53,8 @@ On the same nine-volume test set:
 
 | Method | Output | Relationship |
 |---|---:|---|
-| S3D `archive_max` | 36,431,932 B | smallest S3D archive |
-| S3D `archive` (preset 5) | 37,180,580 B | ~2% larger than archive_max |
+| S3D `archive_max` | 36,941,159 B | multithreaded 7-Zip LZMA2 preset 9 |
+| S3D `archive` (preset 5) | 37,180,580 B | ~0.65% larger than archive_max |
 | 7-Zip LZMA2 | 37,417,535 B | direct 7-Zip baseline |
 | S3D `balanced` | 42,160,403 B | native Blosc2 backend |
 | Zstd 19 | 41,602,265 B | high-ratio Zstd baseline |
@@ -85,9 +87,9 @@ The core API is in [`s3d.py`](s3d.py); install dependencies with
 `python -m pip install -r requirements.txt` and run
 `python examples/quickstart.py`.
 
-The benchmark numbers are from the development machine
-(Windows x64, Python 3.12, 8 logical CPUs). Timings are single-run wall-clock
-measurements and will vary by hardware, data, and cache state.
+The median benchmark numbers are from the development machine
+(Windows x64, Python 3.12, 8 logical CPUs), using one warm-up pass and five
+timed repetitions. Timings vary by hardware, data, and cache state.
 
 To reproduce the nine-volume profile table:
 
